@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grain & Grooves - Order Flow Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Grain & Grooves</h1>
+            <p class="tagline">Workshop Order Flow Manager</p>
+        </header>
+
+        <div class="controls">
+            <button id="addTaskBtn" class="btn-add">+ New Order</button>
+        </div>
+
+        <div class="board">
+            <div class="column" data-column="received">
+                <div class="column-header">
+                    <h2>Order Received</h2>
+                    <span class="count" id="count-received">0</span>
+                </div>
+                <div class="card-container" id="received" data-column="received"></div>
+            </div>
+
+            <div class="column" data-column="production">
+                <div class="column-header">
+                    <h2>In Production</h2>
+                    <span class="count" id="count-production">0</span>
+                </div>
+                <div class="card-container" id="production" data-column="production"></div>
+            </div>
+
+            <div class="column" data-column="shipping">
+                <div class="column-header">
+                    <h2>Ready for Shipping</h2>
+                    <span class="count" id="count-shipping">0</span>
+                </div>
+                <div class="card-container" id="shipping" data-column="shipping"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for adding/editing tasks -->
+    <div class="modal" id="taskModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">New Order</h3>
+                <button class="close-btn" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="taskTitle" placeholder="Order name (e.g., Walnut Coffee Table)" maxlength="60">
+                <textarea id="taskDesc" placeholder="Details (e.g., Live edge, 48x24, matte finish)" maxlength="200"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button id="saveTask" class="btn-save">Save Order</button>
+                <button id="cancelTask" class="btn-cancel">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
